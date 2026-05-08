@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>坦克大战</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #1a1a2e;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: 'Microsoft YaHei', sans-serif;
+            color: #fff;
+        }
+        h1 { margin-bottom: 10px; color: #e94560; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        #info { margin-bottom: 10px; font-size: 14px; color: #aaa; }
+        #stats {
+            display: flex; gap: 30px; margin-bottom: 10px;
+            font-size: 16px; color: #0f3460;
+        }
+        #stats span { background: #e94560; padding: 4px 12px; border-radius: 4px; color: #fff; }
+        canvas {
+            border: 3px solid #e94560;
+            background: #16213e;
+            display: block;
+        }
+        #controls {
+            margin-top: 15px; font-size: 13px; color: #888;
+        }
+        #gameOver {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); z-index: 10;
+            flex-direction: column; align-items: center; justify-content: center;
+        }
+        #gameOver h2 { font-size: 48px; color: #e94560; margin-bottom: 20px; }
+        #gameOver p { font-size: 20px; margin-bottom: 20px; }
+        #gameOver button {
+            padding: 12px 30px; font-size: 18px; background: #e94560;
+            color: #fff; border: none; border-radius: 8px; cursor: pointer;
+        }
+        #gameOver button:hover { background: #c0392b; }
+    </style>
+</head>
+<body>
+    <h1>坦克大战</h1>
+    <div id="info">WASD 移动 | 空格 射击 | 消灭所有敌方坦克获胜</div>
+    <div id="stats">
+        <span id="scoreDisplay">得分: 0</span>
+        <span id="lifeDisplay">生命: 3</span>
+        <span id="levelDisplay">关卡: 1</span>
+    </div>
+    <canvas id="gameCanvas" width="600" height="600"></canvas>
+    <div id="controls">提示：躲避敌方子弹，利用墙壁掩护</div>
+
+    <div id="gameOver">
+        <h2 id="endTitle">游戏结束</h2>
+        <p id="endScore">最终得分: 0</p>
+        <button onclick="restartGame()">重新开始</button>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
